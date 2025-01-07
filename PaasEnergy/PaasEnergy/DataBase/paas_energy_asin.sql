@@ -11,7 +11,7 @@
  Target Server Version : 80400 (8.4.0)
  File Encoding         : 65001
 
- Date: 07/01/2025 10:59:46
+ Date: 07/01/2025 11:33:02
 */
 
 SET NAMES utf8mb4;
@@ -4060,7 +4060,7 @@ INSERT INTO `b_role` VALUES (5, 2, 1, b'1', '企业管理员', NULL, NULL, b'0')
 INSERT INTO `b_role` VALUES (9, 9, 1, b'1', '平台超级角色', NULL, NULL, b'1');
 INSERT INTO `b_role` VALUES (13, 2, 1, b'1', '演示角色', NULL, '演示使用', b'0');
 INSERT INTO `b_role` VALUES (597667607801802752, 597667607709528064, 1, b'1', '平台超级角色', NULL, NULL, b'1');
-INSERT INTO `b_role` VALUES (655225754906812416, 655225753933733888, 1, b'1', '平台超级角色', NULL, NULL, b'1');
+INSERT INTO `b_role` VALUES (655225754906812416, 655225753933733888, 655225601454006272, b'1', '座椅系统超级角色', NULL, NULL, b'1');
 
 -- ----------------------------
 -- Table structure for b_role_data
@@ -4448,7 +4448,7 @@ INSERT INTO `b_user` VALUES (1, '0', '平台超级账号', NULL, 'admin', '01920
 INSERT INTO `b_user` VALUES (41, 'U288000000093', 'aa科技账号', NULL, 'zhiyun', '5FC19CD2B5B2DF0CD7C1E2E26940A320', b'0', '织云科技', NULL, '15200814112', '10788188@qq.com', NULL, 1, 'dad5d7afa84f411684333cc208593a33', 1, b'1', b'0', 2, b'0');
 INSERT INTO `b_user` VALUES (42, 'U288000000176', 'bb科技账号', NULL, 'shuotian', '04D68B9FAC45C92916719833D63EBC5F', b'0', '硕天科技', NULL, NULL, NULL, NULL, 1, 'ba623c7200734d64984e24056dc7586a', 1, b'1', b'0', 2, b'0');
 INSERT INTO `b_user` VALUES (46, 'U288000000230', '演示企业账号', NULL, 'demoadmin', '0192023A7BBD73250516F069DF18B500', b'0', '演示企业', NULL, NULL, NULL, NULL, 3, '708cc7d2c85e460fa4d5f4dd5eb3429c', 5, b'1', b'0', 0, b'0');
-INSERT INTO `b_user` VALUES (655228153302114304, 'U288000000045', '座椅系统超级账号', NULL, 'seat', '2C813E75710F16827CF3EBB9F2041DC6', b'0', NULL, NULL, '17608486318', '10788188@qq.com', '430124198708097713', 1, 'e00dc262f8cb4457ac60355133e724a2', 4, b'1', b'0', 2, b'0');
+INSERT INTO `b_user` VALUES (655228153302114304, 'U288000000045', '座椅系统超级账号', NULL, 'seat', '2C813E75710F16827CF3EBB9F2041DC6', b'0', NULL, NULL, '17608486318', '10788188@qq.com', '430124198708097713', 1, 'e00dc262f8cb4457ac60355133e724a2', 4, b'1', b'1', 2, b'0');
 
 -- ----------------------------
 -- Table structure for b_user_ent
@@ -4500,8 +4500,7 @@ INSERT INTO `b_user_role` VALUES (41, 9);
 INSERT INTO `b_user_role` VALUES (42, 13);
 INSERT INTO `b_user_role` VALUES (46, 13);
 INSERT INTO `b_user_role` VALUES (1, 597667607801802752);
-INSERT INTO `b_user_role` VALUES (1, 655225754906812416);
-INSERT INTO `b_user_role` VALUES (655228153302114304, 597667607801802752);
+INSERT INTO `b_user_role` VALUES (655228153302114304, 655225754906812416);
 
 -- ----------------------------
 -- Table structure for b_user_role_data
@@ -4544,7 +4543,6 @@ INSERT INTO `b_user_sys` VALUES (41, 2, b'1');
 INSERT INTO `b_user_sys` VALUES (42, 2, b'0');
 INSERT INTO `b_user_sys` VALUES (46, 2, b'1');
 INSERT INTO `b_user_sys` VALUES (1, 597667607709528064, b'1');
-INSERT INTO `b_user_sys` VALUES (1, 655225753933733888, b'0');
 INSERT INTO `b_user_sys` VALUES (655228153302114304, 655225753933733888, b'0');
 
 -- ----------------------------
