@@ -1,0 +1,29 @@
+﻿@using SysEntity.MainSys
+@inherits BaseEditorForm
+
+<ValidateForm Model="@Value" DisableAutoSubmitFormByEnter="true" OnValidSubmit="@OnClickSave">
+    <div class="row g-3 form-inline">
+        <div class="col-12 col-sm-12 col-md-12">
+            @* @oncontextmenu="@(() => LocalizerSetMsg<b_enterprise>(e => e.EnterpriseName))" *@
+            <BootstrapInput @bind-Value="Value.EnterpriseName" DisplayText="@(LocalizerGet<b_enterprise>(e=>e.EnterpriseName)+"：")"  ShowLabel="true"></BootstrapInput>
+        </div>
+        <div class="col-12 col-sm-12 col-md-12">
+            @* @oncontextmenu="@(() => LocalizerSetMsg<b_enterprise>(e => e.EntLogo))" *@
+            <BootstrapInput @bind-Value="Value.EntLogo" DisplayText="@(LocalizerGet<b_enterprise>(e=>e.EntLogo)+"：")" ShowLabel="true"></BootstrapInput>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-6">
+
+        </div>
+        <div class="col-12 col-sm-6 col-md-6">
+            @* @oncontextmenu="@(() => LocalizerSetMsg<b_enterprise>(e => e.EntLogo))" *@
+            <Checkbox TValue="bool" @bind-Value="@Value.IsOk" DisplayText="@(LocalizerGet<b_enterprise>(e=>e.EntLogo)+"：")" ShowLabel="true" Color="@Color.Dark" />
+            @* @oncontextmenu="@(() => LocalizerSetMsg<b_enterprise>(e => e.EntLogo))" *@
+            <Checkbox TValue="bool" @bind-Value="@Value.IsShowLogo" DisplayText="@(LocalizerGet<b_enterprise>(e=>e.EntLogo)+"：")" ShowLabel="true" Color="@Color.Dark" />
+        </div>
+    </div>
+    <div class="form-footer">
+        @* @oncontextmenu="@(() => LocalizerSetMsg<EnterpriseEditor>("save", "保存"))" *@
+        <Button ButtonType="ButtonType.Submit" Icon="fa-fw fa-solid fa-floppy-disk" IsAsync="true" Text="@(LocalizerGet<EnterpriseEditor>("save", "保存"))" ></Button>
+    </div>
+</ValidateForm>

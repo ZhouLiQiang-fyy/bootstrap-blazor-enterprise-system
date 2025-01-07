@@ -1,0 +1,116 @@
+{
+  // 公共的本地化内容
+  "PaasEnergy.Pages.Index": {
+    "SearchItemBth": "搜索",
+    "AddItemBtn": "添加",
+    "EditItemBtn": "修改",
+    "RemoveItemBtn": "删除",
+    "RemoveConfirmText": "确定删除",
+    "DoubtText": "吗",
+    "QuestionMark": "？",
+    "TenThousandText": "万",
+    "ConfigurationBtn": "配置",
+    "UnlimitedText": "不限",
+    "BelowText": "以下",
+    "AboveText": "以上",
+    "AllText": "全部",
+    "EnterpriseName": "企业名",
+    "PictureText": "图片",
+    "PleaseSelectText": "请选择...",
+    "SerialNumberText": "序号",
+    "PiecesPluralText": "张",
+    "TemplateText": "模板",
+    "ImportText": "导入",
+    "HighlightDifferentParametersText": "高亮不同参数",
+    "HideTheSameParameterText": "隐藏相同参数",
+    "HideNoContentText": "隐藏暂无内容",
+    "NoPicturesText": "无图片",
+    "ConfirmBtn": "确定",
+    "WaitImportText": "正在导入，请等待导入完成...",
+    "ImagePreviewText": "图片预览",
+    "CollectText": "收藏",
+    "CancelCollectionText": "取消收藏",
+    "UnitText": "单位",
+    "SaveBtn": "保存",
+    "NoDataText": "无数据！",
+    "WaitDownloadText": "下载中，请等待下载完成..."
+  },
+  "PaasEnergy.SysComponents.Common.CultureChooser": {
+    "Label": "语言："
+  },
+  "PaasEnergy.Shared.MainLayout": {
+    "PersonalCenter": "个人中心",
+    "Settings": "设置",
+    "Notify": "通知",
+    "Logout": "注销",
+    "LoginPageLost": "登录页丢失或不存在"
+  },
+  "PaasEnergy.SysPages.MainSys.SysAppMg": {
+    "AddItemTitle": "添加系统",
+    "EditItemTitle": "修改系统",
+    "NoDelText": "此系统不能删除！",
+    "RemoveSecConfirmText1": "请谨慎，是否删除",
+    "RemoveSecConfirmText2": "将删除此系统下的所有数据包括：角色、用户、菜单等等。",
+    "RemoveErrorText": "系统已被使用不能删除！"
+  },
+  "PaasEnergy.SysPages.MainSys.SysEntMg": {
+    "AllocateEnterprises": "分配系统",
+    "AddItemTitle": "添加企业",
+    "EditItemTitle": "修改企业",
+    "NoDelText": "此企业不能删除！",
+    "RemoveSecConfirmText1": "请谨慎，是否删除",
+    "RemoveErrorText": "企业已被使用不能删除！"
+  },
+  "EnergyAssembly.BaseLayoutComponent": {
+    "Text1": "权限不是有效的枚举对象"
+  },
+  "EnergyAssembly.BaseEditorForm": {
+    "Text1": "当前系统登录用户"
+  },
+  "EnergyAssembly.LoginCore": {
+    "AccountInvalid": "登录用户名不能为空",
+    "PasswordInvalid": "登录密码不能为空",
+    "AccountText": "请输入账号",
+    "PasswordText": "请输入密码",
+    "LoginBtn": "登录"
+  },
+  "EnergyAssembly.LoginGO": {
+    "ErrorText1": "密码不能为空！",
+    "ErrorText2": "用户名或手机号码不能为空！",
+    "ErrorText3": "登录用户名或密码错误！",
+    "ErrorText4": "用户未分配工作系统！",
+    "ErrorText5": "用户未分配企业！",
+    "ErrorText6": "用户已在其它设备上登录,如刚已退出请等待",
+    "ErrorText7": "秒再登录！"
+  },
+  "EnergyAssembly.Components.AuthorizedRouter": {
+    "ErrorText1": "登录页丢失或不存在"
+  },
+  "EnergyAssembly.Components.EnergyTable": {
+    "Text1": "暂无数据"
+  },
+  "EnergyAssembly.Components.IconList": {
+    "Text1": "选择图标",
+    "Text2": "选择"
+  },
+  "EnergyAssembly.Components.IconSelect": {
+    "ChooseIcon": "选择图标"
+  },
+  "EnergyAssembly.Components.NotFoundLayout": {
+    "Text1": "请求资源未找到",
+    "Text2": "资源不存在或者没有访问权限，点击这里",
+    "Text3": "返回首页"
+  },
+  "EnergyAssembly.Components.TreeSelect": {
+    "Text1": "请选择",
+    "Text2": "确认"
+  },
+  "EnergyAssembly.Components.TreeSelectParent": {
+    "ErrorText1": "树形数据实例未标识树形数据主文本"
+  },
+  "EnergyAssembly.Components.Icons.FAIconList": {
+    "图标分类": "图标分类",
+    "返回顶部": "返回顶部",
+    "返回底部": "返回底部"
+  }
+}

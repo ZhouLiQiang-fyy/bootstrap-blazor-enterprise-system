@@ -1,0 +1,61 @@
+﻿@page "/SysPage/MainSys/OperationLog"
+@inherits BaseLayoutComponent
+
+<EnergyTable TItem="Operation_Log_Dat" IsPagination="true"
+             ShowExtendButtons="true" ExtendButtonColumnWidth="90" OnQueryAsync="@OnQueryAsync"
+             ShowSearchText="false" ShowSearchButton="false" ShowResetButton="false" SearchDialogSize="Size.Medium">
+    <TableColumns>
+        <TableColumn @bind-Field="@context.MakeDate" Width="150"></TableColumn>
+        <TableColumn @bind-Field="@context.EntName" Width="200"></TableColumn>
+        <TableColumn @bind-Field="@context.SysName" Width="200"></TableColumn>
+        <TableColumn @bind-Field="@context.UserName" Width="120"></TableColumn>
+        <TableColumn @bind-Field="@context.LogTypeName" Width="120"></TableColumn>
+        <TableColumn @bind-Field="@context.OperationTypeName" Width="100"></TableColumn>
+        <TableColumn @bind-Field="@context.ModelName" Width="150"></TableColumn>
+        <TableColumn @bind-Field="@context.OperationContent"></TableColumn>
+        <TableColumn @bind-Field="@context.ScriptContent"></TableColumn>
+    </TableColumns>
+
+    <RowButtonTemplate>
+        <span class="act-gray" @onclick="()=>ViewSql(context)">查看脚本</span>
+    </RowButtonTemplate>
+
+
+    <SearchTemplate Context="model">
+        <div class="row g-3 form-inline">
+            <div class="col-12 col-sm-6 col-md-6">
+                <DateTimePicker ViewMode="DatePickerViewMode.DateTime" DisplayText="开始时间：" ShowLabel="true"
+                                @bind-Value="@LDQW.StartTime">
+                    <TimePickerSetting ShowClockScale="true" IsAutoSwitch="false" />
+                </DateTimePicker>
+            </div>
+            <div class="col-12 col-sm-6 col-md-6">
+                <DateTimePicker ViewMode="DatePickerViewMode.DateTime" DisplayText="结束时间：" ShowLabel="true"
+                                @bind-Value="@LDQW.EndTime">
+                    <TimePickerSetting ShowClockScale="true" IsAutoSwitch="false" />
+                </DateTimePicker>             
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-6">
+                <Cascader TValue="LogTypes?" Items="@LogType_items" @bind-Value="LDQW.LogType" DisplayText="日志类型：" ShowLabel="true"></Cascader>
+            </div>
+            <div class="col-12 col-sm-6 col-md-6">
+                <Cascader TValue="OperationTypes?" Items="@OperationType_items" @bind-Value="LDQW.OperationType" DisplayText="操作动作：" ShowLabel="true"></Cascader>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-6">
+                <BootstrapInput @bind-Value="@LDQW.UserName" DisplayText="用户名称：" ShowLabel="true"></BootstrapInput>
+            </div>
+            <div class="col-12 col-sm-6 col-md-6">
+                <BootstrapInput @bind-Value="@LDQW.ModelName" DisplayText="模块名称：" ShowLabel="true"></BootstrapInput>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-6">
+                <BootstrapInput @bind-Value="@LDQW.OperationContent" DisplayText="操作内容：" ShowLabel="true"></BootstrapInput>
+            </div>
+            <div class="col-12 col-sm-6 col-md-6">
+                <BootstrapInput @bind-Value="@LDQW.ScriptContent" DisplayText="脚本：" ShowLabel="true"></BootstrapInput>
+            </div>
+        </div>
+    </SearchTemplate>
+</EnergyTable>

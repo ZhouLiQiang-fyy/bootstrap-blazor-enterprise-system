@@ -1,0 +1,82 @@
+﻿@using static PaasEnergy.SysPages.MainSys.SysRoleDataMg;
+@inherits BaseEditorForm
+
+<div class="d-flex">
+	<div style="width:30rem;height:35rem">
+		@* Items="@UserData" @bind-SelectedRows="@SelectedItems" *@
+        <EnergyTable TItem="UserEntity" ShowSearch="false" ShowColumnList="false"
+                     IsMultipleSelect="true">
+            <TableToolbarTemplate>
+                <div class="row g-3 form-inline mb-8">
+                    <div class="col-12 col-sm-6 col-md-6">
+                        @* @oncontextmenu="@(() => LocalizerSetMsg<WhereParameterEntity_b_user>(i => i.UserNo))" *@
+                        <BootstrapInput @bind-Value="@WPEuser.UserNo"
+                                        DisplayText="@(LocalizerGet<WhereParameterEntity_b_user>(i=>i.UserNo))"
+                                        ShowLabel="true"></BootstrapInput>
+                    </div>
+                    <div class="col-12 col-sm-6 col-md-6">
+                        @* @oncontextmenu="@(() => LocalizerSetMsg<WhereParameterEntity_b_user>(i => i.Uname))" *@
+                        <BootstrapInput @bind-Value="@WPEuser.Uname"
+                                        DisplayText="@(LocalizerGet<WhereParameterEntity_b_user>(i=>i.Uname))"
+                                         ShowLabel="true"></BootstrapInput>
+                    </div>
+                </div>
+
+                <div style="display:flex;justify-content:space-between">
+                    @* @oncontextmenu="@(() => LocalizerSetMsg<RoleDataUserEditor>("OnClickSelect", "查询"))" *@
+                    <Button Icon="fa-fw fa-solid fa-floppy-disk" IsAsync="true" Text="@(LocalizerGet<RoleDataUserEditor>("OnClickSelect", "查询"))"
+                             OnClick="@OnClickSelect"></Button>
+                    @* @oncontextmenu="@(() => LocalizerSetMsg<RoleDataUserEditor>("OnClickSelectAdd", "添加到已选"))" *@
+                    <Button Icon="fa-fw fa-solid fa-floppy-disk" IsAsync="true" Text="@(LocalizerGet<RoleDataUserEditor>("OnClickSelectAdd", "添加到已选"))"
+                            OnClick="@OnClickSelectAdd"></Button>
+                </div>
+            </TableToolbarTemplate>
+
+            <TableColumns>
+                <TableColumn @bind-Field="@context.UserNo" Filterable="@_StateProvider.IsLanEdit" Width="150">
+                    <FilterTemplate>
+                        <MsgInputLan TItem="UserEntity" Field="e=>e.UserNo"></MsgInputLan>
+                    </FilterTemplate>
+                </TableColumn>
+
+                <TableColumn @bind-Field="@context.Uname" Filterable="@_StateProvider.IsLanEdit">
+                    <FilterTemplate>
+                        <MsgInputLan TItem="UserEntity" Field="e=>e.Uname"></MsgInputLan>
+                    </FilterTemplate>
+                </TableColumn>
+            </TableColumns>
+        </EnergyTable>
+    </div>
+    <div style="width:30rem;height:35rem;margin-left:16px">
+        <EnergyTable TItem="UserEntity" ShowSearch="false" ShowColumnList="false"
+                     Items="@SelectUserData" @bind-SelectedRows="@SelectedUserItems" IsMultipleSelect="true">
+            <TableToolbarTemplate>
+                <div style="display:flex;justify-content:space-between;width:100%">
+                    <span>已选项：</span>
+                    @* @oncontextmenu="@(() => LocalizerSetMsg<RoleDataUserEditor>("OnClickSelectDel", "移除"))" *@
+                    <Button Icon="fa-fw fa-solid fa-floppy-disk" IsAsync="true" Text="@(LocalizerGet<RoleDataUserEditor>("OnClickSelectDel", "移除"))"
+                             OnClick="@OnClickSelectDel"></Button>
+                </div>
+            </TableToolbarTemplate>
+
+            <TableColumns>
+                <TableColumn @bind-Field="@context.UserNo" Filterable="@_StateProvider.IsLanEdit" Width="150">
+                    <FilterTemplate>
+                        <MsgInputLan TItem="UserEntity" Field="e=>e.UserNo"></MsgInputLan>
+                    </FilterTemplate>
+                </TableColumn>
+
+                <TableColumn @bind-Field="@context.Uname" Filterable="@_StateProvider.IsLanEdit">
+                    <FilterTemplate>
+                        <MsgInputLan TItem="UserEntity" Field="e=>e.Uname"></MsgInputLan>
+                    </FilterTemplate>
+                </TableColumn>
+            </TableColumns>
+        </EnergyTable>
+    </div>
+</div>
+<div class="form-footer">
+    @* @oncontextmenu="@(() => LocalizerSetMsg<RoleDataUserEditor>("save", "保存"))" *@
+    <Button  Icon="fa-fw fa-solid fa-floppy-disk" IsAsync="true" Text="@(LocalizerGet<RoleDataUserEditor>("save", "保存"))"
+             OnClick="@OnSave"></Button>
+</div>

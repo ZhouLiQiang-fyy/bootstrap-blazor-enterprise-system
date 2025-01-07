@@ -1,0 +1,28 @@
+﻿@using static PaasEnergy.SysPages.MainSys.SysRoleDataMg
+@inherits BaseEditorForm
+
+<ValidateForm Model="@Value" DisableAutoSubmitFormByEnter="true"
+              OnValidSubmit="@OnClickSave">
+    <div class="row g-3 form-inline">
+        <div class="col-12 col-sm-6 col-md-6">
+           @*  @oncontextmenu="@(() => LocalizerSetMsg<b_role_data>(e => e.DName))" *@
+            <BootstrapInput @bind-Value="Value.DName" DisplayText="@(LocalizerGet<b_role_data>(e=>e.DName)+"：")" ShowLabel="true"></BootstrapInput>
+        </div>
+        <div class="col-12 col-sm-6 col-md-6">
+            <TreeSelect TItem="b_role_data" TValue="long" @bind-Value="@Value.PID" TValueProper="x=>x.ID" ListTree="@role_dataList"
+                        DisplayText="父级角色：" SelectBoxTitle="选择父级角色">
+            </TreeSelect>
+        </div>
+
+        <div class="col-12">
+            @* @oncontextmenu="@(() => LocalizerSetMsg<b_role_data>(e => e.LabelTitle))" *@
+            <BootstrapInput @bind-Value="Value.LabelTitle" DisplayText="@(LocalizerGet<b_role_data>(e=>e.LabelTitle)+"：")" ShowLabel="true" ></BootstrapInput>
+        </div>
+    </div>
+    <div class="form-footer">
+        @* @oncontextmenu="@(() => LocalizerSetMsg<RoleDataEditor>("save", "保存"))" *@
+        <Button ButtonType="ButtonType.Submit" Icon="fa-fw fa-solid fa-floppy-disk" IsAsync="true" Text="@(LocalizerGet<RoleDataEditor>("save", "保存"))" ></Button>
+    </div>
+</ValidateForm>
+
+

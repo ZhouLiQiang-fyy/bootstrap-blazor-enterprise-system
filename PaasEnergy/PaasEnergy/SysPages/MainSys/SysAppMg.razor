@@ -1,0 +1,55 @@
+﻿@page "/SysPage/MainSys/SysAppMg"
+@inherits BaseLayoutComponent
+
+<EnergyTable TItem="SysEntity.MainSys.b_sys" ShowExtendButtons="true" ExtendButtonColumnWidth="100" OnQueryAsync="@OnQueryAsync"
+             ShowSearchText="false" ShowSearchButton="false" ShowResetButton="false" ShowAdvancedSearch="false">
+    <TableToolbarTemplate>
+        <Button Color="Color.Secondary" Icon="fa-solid fa-plus" OnClick="@Sys_AddItem">@CommonLocalizer["AddItemBtn"]</Button>
+    </TableToolbarTemplate>
+    <TableColumns>
+        <TableColumn @bind-Field="@context.SysName" Width="200" Filterable="@_StateProvider.IsLanEdit">
+            <FilterTemplate>
+                <MsgInputLan TItem="SysEntity.MainSys.b_sys" Field="e=>e.SysName"></MsgInputLan>
+            </FilterTemplate>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.DBLabelName" Width="120" Filterable="@_StateProvider.IsLanEdit">
+            <FilterTemplate>
+                <MsgInputLan TItem="SysEntity.MainSys.b_sys" Field="e=>e.DBLabelName"></MsgInputLan>
+            </FilterTemplate>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.IsOk" Width="80" Filterable="@_StateProvider.IsLanEdit">
+            <FilterTemplate>
+                <MsgInputLan TItem="SysEntity.MainSys.b_sys" Field="e=>e.IsOk"></MsgInputLan>
+            </FilterTemplate>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.BootPageUrl" Filterable="@_StateProvider.IsLanEdit">
+            <FilterTemplate>
+                <MsgInputLan TItem="SysEntity.MainSys.b_sys" Field="e=>e.BootPageUrl"></MsgInputLan>
+            </FilterTemplate>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.IsSinglePage" Width="80" Filterable="@_StateProvider.IsLanEdit">
+            <FilterTemplate>
+                <MsgInputLan TItem="SysEntity.MainSys.b_sys" Field="e=>e.IsSinglePage"></MsgInputLan>
+            </FilterTemplate>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.LabelTitle" Width="300" Filterable="@_StateProvider.IsLanEdit">
+            <FilterTemplate>
+                <MsgInputLan TItem="SysEntity.MainSys.b_sys" Field="e=>e.LabelTitle"></MsgInputLan>
+            </FilterTemplate>
+        </TableColumn>
+    </TableColumns>
+
+    <RowButtonTemplate>
+        <span class="act-gray" @onclick="()=>Sys_UpdateItem(context)">@CommonLocalizer["EditItemBtn"]</span>
+
+        <PopConfirmButton class="act-del ml-8" Placement="Placement.Left"
+                          ConfirmIcon="fa-solid fa-triangle-exclamation text-danger"
+                          Color="Color.Danger"
+                          ConfirmButtonColor="Color.Danger"
+                          Text="@CommonLocalizer["RemoveItemBtn"]"
+                          Content=@(CommonLocalizer["RemoveConfirmText"] + $"[{context.SysName}]" + CommonLocalizer["DoubtText"] + CommonLocalizer["QuestionMark"])
+                          IsLink="true"
+                          OnConfirm="()=>OnDelSys(context)"
+                          OnClose="@OnClose" />
+    </RowButtonTemplate>
+</EnergyTable>

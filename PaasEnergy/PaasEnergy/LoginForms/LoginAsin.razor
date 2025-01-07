@@ -1,0 +1,28 @@
+﻿@page "/LoginForms/LoginAsin"
+@page "/Account/Login"
+@inherits LoginAsinBase
+@layout MainLayout
+
+    <PageTitle>@_StateProvider.Themes.LoginForm.PageTitle</PageTitle>
+
+    <div class="body-div" style="background-image: url(@_StateProvider.Themes.LoginForm.BackgroundImageUrl)">
+        <div id="login-container">
+            <div id="login-title">XXX系统 </div>
+            <div id="login-subtitle">XXX system</div>
+            <ValidateForm Model="@Model" DisableAutoSubmitFormByEnter="true"
+                          OnValidSubmit="@OnClickLogin">
+                <BootstrapInput Id="username" @bind-Value="Model.UserName" ShowLabel="false" PlaceHolder="@Localizer["AccountText"]" style="height:56px" />
+                <BootstrapPassword Id="password" @bind-Value="Model.Password" ShowLabel="false" PlaceHolder="@Localizer["PasswordText"]" style="margin-top:15px;height:56px" />
+                @*    <div style="margin-top:15px">
+                        <Checkbox @bind-Value="@Model.RememberMe" ShowLabel="false" ShowAfterLabel="true" DisplayText="记住登录状态" />
+                    </div> *@
+                <Button Text="@Localizer["LoginBtn"]" Color="Color.Primary" ButtonType="ButtonType.Submit" IsAsync="true"
+                        style="margin-top:15px;height:45px;width:350px"></Button>
+                <hr />
+                @*     <Button Text="忘记密码" Color="Color.Danger"></Button>
+                    <Button Text="用户注册" Color="Color.Info"></Button> *@
+            </ValidateForm>
+
+            <div id="footer">© 2000-2025 XXX公司</div>
+        </div>
+    </div>

@@ -1,0 +1,42 @@
+﻿@using SysEntity.MainSys
+@inherits BaseEditorForm
+
+<ValidateForm Model="@Value" DisableAutoSubmitFormByEnter="true"
+              OnValidSubmit="@OnClickSave">
+    <div class="row g-3 form-inline">
+        <div class="col-12 col-sm-6 col-md-6">
+            @* @oncontextmenu="@(() => LocalizerSetMsg<b_menu>(e => e.Names))" *@
+            <BootstrapInput @bind-Value="Value.Names" DisplayText="@(LocalizerGet<b_menu>(e=>e.Names)+"：")" ShowLabel="true" ></BootstrapInput>
+        </div>
+        <div class="col-12 col-sm-6 col-md-6">
+            <TreeSelect TItem="SysEntity.MainSys.b_menu" TValue="long" @bind-Value="@Value.PID" TValueProper="x=>x.ID" ListTree="@MenusList"
+                        DisplayText="父级菜单：" SelectBoxTitle="选择父级菜单" Orderby="x=>x.SNO" >
+            </TreeSelect>
+        </div>
+        <div class="col-12 col-sm-6 col-md-6">
+            @* @oncontextmenu="@(() => LocalizerSetMsg<b_menu>(e => e.SNO))" *@
+            <BootstrapInputNumber @bind-Value="Value.SNO" DisplayText="@(LocalizerGet<b_menu>(e=>e.SNO)+"：")" ShowLabel="true" ></BootstrapInputNumber>
+        </div>
+        <div class="col-12 col-sm-6 col-md-6">
+            <IconSelect DisplayText="@(LocalizerGet<b_menu>(e=>e.IconName)+"：")" @bind-Value="@Value.IconName"></IconSelect>
+        </div>
+		<div class="col-12 col-sm-6 col-md-6">
+			@* @oncontextmenu="@(() => LocalizerSetMsg<b_menu>(e => e.Url))" *@
+            <BootstrapInput @bind-Value="Value.Url" DisplayText="@(LocalizerGet<b_menu>(e=>e.Url)+"：")" ShowLabel="true" ></BootstrapInput>
+        </div>
+        <div class="col-12 col-sm-6 col-md-6">
+            @* @oncontextmenu="@(() => LocalizerSetMsg<b_menu>(e => e.IsOk))" *@
+            <Checkbox TValue="bool" @bind-Value="@Value.IsOk" DisplayText="@(LocalizerGet<b_menu>(e=>e.IsOk)+"：")" ShowLabel="true" Color="@Color.Dark"  />
+            @* @oncontextmenu="@(() => LocalizerSetMsg<b_menu>(e => e.IsSinglePage))" *@
+            <Checkbox TValue="bool" @bind-Value="@Value.IsSinglePage" DisplayText="@(LocalizerGet<b_menu>(e=>e.IsSinglePage)+"：")" ShowLabel="true" Color="@Color.Dark"  />
+        </div>
+        <div class="col-12">
+            @* @oncontextmenu="@(() => LocalizerSetMsg<b_menu>(e => e.ExpNote))" *@
+            <BootstrapInput @bind-Value="Value.ExpNote" DisplayText="@(LocalizerGet<b_menu>(e=>e.ExpNote)+"：")" ShowLabel="true" ></BootstrapInput>
+        </div>
+    </div>
+    <div class="form-footer">
+        @* @oncontextmenu="@(() => LocalizerSetMsg<MenuEditor>("save", "保存"))" *@
+        <Button ButtonType="ButtonType.Submit" Icon="fa-fw fa-solid fa-floppy-disk" IsAsync="true" Text="@(LocalizerGet<MenuEditor>("save", "保存"))" ></Button>
+    </div>
+</ValidateForm>

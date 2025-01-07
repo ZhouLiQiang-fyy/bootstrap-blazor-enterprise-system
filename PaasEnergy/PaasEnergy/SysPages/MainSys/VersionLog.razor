@@ -1,0 +1,12 @@
+﻿@page "/SysPage/MainSys/VersionLog"
+@inherits BaseLayoutComponent
+
+<div class="d-flex main_height" style="width:100%;flex-direction:column;overflow:auto">
+    <div style="display:flex;margin-bottom:8px;justify-content:space-between">
+        <h6>当前系统版本：@_StateProvider.SysVer</h6>
+        <Button Color="Color.Secondary" Icon="fa-solid fa-plus" OnClick="@OnUpgradation">升级</Button>
+    </div>
+    <Divider></Divider>
+
+    <Timeline Items="@TimelineItemList" style="width:100%"/>
+</div>
