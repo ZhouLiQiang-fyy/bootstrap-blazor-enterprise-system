@@ -1,0 +1,77 @@
+﻿@page "/SysPage/MainSys/SysRoleDataMg"
+@inherits BaseLayoutComponent
+
+<div class="d-flex main_height">
+    <div style="width:40%;height:100%">
+        <EnergyTable @ref="TableObj" TItem="b_role_data" OnQueryAsync="@OnQueryAsync" ShowSearch="false" ShowColumnList="false"
+                     IsTree="true" OnTreeExpand="@OnTreeExpand" TreeNodeConverter="@TreeNodeConverter" ModelEqualityComparer="@ModelEqualityComparer"
+                     ShowExtendButtons="true" ExtendButtonColumnWidth="200">
+            <TableToolbarTemplate>
+                @* @oncontextmenu="@(() => LocalizerSetMsg<SysRoleDataMg>("OnAdd", "添加数据角色"))" *@
+                <Button Color="Color.Secondary" Icon="fa-solid fa-plus" OnClick="@OnAdd" >@(LocalizerGet<SysRoleDataMg>("OnAdd", "添加数据角色"))</Button>
+            </TableToolbarTemplate>
+            <TableColumns>
+                <TableColumn @bind-Field="@context.DName" Filterable="@_StateProvider.IsLanEdit">
+                    <FilterTemplate>
+                        <MsgInputLan TItem="b_role_data" Field="e=>e.DName"></MsgInputLan>
+                    </FilterTemplate>
+                </TableColumn>
+            </TableColumns>
+
+            <RowButtonTemplate>
+                <span class="act-gray" @onclick="()=>OnEdit(context)">编辑</span>
+                <PopConfirmButton class="act-del ml-8" Placement="Placement.Left"
+                                  ConfirmIcon="fa-solid fa-triangle-exclamation text-danger"
+                                  Color="Color.Danger"
+                                  ConfirmButtonColor="Color.Danger"
+                                  Text="删除"
+                                  Content=@($"确定删除[{context.DName}]吗？")
+                                  IsLink="true"
+                                  OnConfirm="()=>OnDel(context)" />
+                <span class="act-gray ml-8" @onclick="()=>SelectRole(context)">选择</span>
+            </RowButtonTemplate>
+        </EnergyTable>
+    </div>
+    <div class="px-2" style="width:60%;height:100%">
+        <div style="width:100%;height:100%;background-color:gray">
+            <EnergyTable TItem="T_Datas" ShowSearch="false" ShowColumnList="false" ShowExtendButtons="true" ExtendButtonColumnWidth="200"
+                         Items="@T_Data_Items">
+                <TableToolbarTemplate >
+                    <div style="width:100%;height:48px;padding:0px 10px;display:flex;align-items:center">
+                        @* @oncontextmenu="@(() => LocalizerSetMsg<SysRoleDataMg>("ItemAddUserToRdt", "绑定用户"))" *@
+                        <Button Color="Color.Secondary" Icon="fa-solid fa-plus" OnClick="@ItemAddUserToRdt" >@(LocalizerGet<SysRoleDataMg>("ItemAddUserToRdt", "绑定用户"))</Button>
+
+                        <div class="ml-16" style="color:white">
+                           当前选择角色：@SelectItemTitle
+                        </div>
+                    </div>    
+                </TableToolbarTemplate>
+
+                <TableColumns>
+                    <TableColumn @bind-Field="@context.UserNo" Filterable="@_StateProvider.IsLanEdit" Width="150">
+                        <FilterTemplate>
+                            <MsgInputLan TItem="T_Datas" Field="e=>e.UserNo"></MsgInputLan>
+                        </FilterTemplate>
+                    </TableColumn>
+
+                    <TableColumn @bind-Field="@context.Uname" Filterable="@_StateProvider.IsLanEdit">
+                        <FilterTemplate>
+                            <MsgInputLan TItem="T_Datas" Field="e=>e.Uname"></MsgInputLan>
+                        </FilterTemplate>
+                    </TableColumn>
+                </TableColumns>
+
+                <RowButtonTemplate>
+                    <PopConfirmButton class="act-del" Placement="Placement.Left"
+                                      ConfirmIcon="fa-solid fa-triangle-exclamation text-danger"
+                                      Color="Color.Danger"
+                                      ConfirmButtonColor="Color.Danger"
+                                      Text="删除"
+                                      Content=@($"确定删除[{context.Uname}]吗？")
+                                      IsLink="true"
+                                      OnConfirm="()=>OnDelUser(context)" />
+                </RowButtonTemplate>
+            </EnergyTable>
+        </div>
+    </div>
+</div>

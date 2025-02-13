@@ -1,0 +1,56 @@
+﻿@using SysEntity.MainSys
+@page "/SysPage/MainSys/SysEntMg"
+@inherits BaseLayoutComponent
+
+<EnergyTable TItem="b_enterprise" ShowExtendButtons="true" ExtendButtonColumnWidth="180" OnQueryAsync="@OnQueryAsync"
+             ShowSearchText="false" ShowSearchButton="false" ShowResetButton="false" SearchDialogSize="Size.Small">
+    <TableToolbarTemplate>
+        <Button Color="Color.Secondary" Icon="fa-solid fa-plus" OnClick="@Sys_AddItem">@CommonLocalizer["AddItemBtn"]</Button>
+    </TableToolbarTemplate>
+    <TableColumns>
+        <TableColumn @bind-Field="@context.EnterpriseName" Width="200" Filterable="@_StateProvider.IsLanEdit">
+            <FilterTemplate>
+                <MsgInputLan TItem="b_enterprise" Field="e=>e.EnterpriseName"></MsgInputLan>
+            </FilterTemplate>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.IsOk" Width="80" Filterable="@_StateProvider.IsLanEdit">
+            <FilterTemplate>
+                <MsgInputLan TItem="b_enterprise" Field="e=>e.IsOk"></MsgInputLan>
+            </FilterTemplate>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.EntLogo" Filterable="@_StateProvider.IsLanEdit">
+            <FilterTemplate>
+                <MsgInputLan TItem="b_enterprise" Field="e=>e.EntLogo"></MsgInputLan>
+            </FilterTemplate>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.IsShowLogo" Width="80" Filterable="@_StateProvider.IsLanEdit">
+            <FilterTemplate>
+                <MsgInputLan TItem="b_enterprise" Field="e=>e.IsShowLogo"></MsgInputLan>
+            </FilterTemplate>
+        </TableColumn>
+    </TableColumns>
+
+    <RowButtonTemplate>
+        <span class="act-gray" @onclick="()=>Sys_UpdateItem(context)">@CommonLocalizer["EditItemBtn"]</span>
+
+        <span class="act-gray ml-8" @onclick="()=>SysSet(context)">@Localizer["AllocateEnterprises"]</span>
+
+        <PopConfirmButton class="act-del ml-8" Placement="Placement.Left"
+                          ConfirmIcon="fa-solid fa-triangle-exclamation text-danger"
+                          Color="Color.Danger"
+                          ConfirmButtonColor="Color.Danger"
+                          Text="@CommonLocalizer["RemoveItemBtn"]"
+                          Content=@(CommonLocalizer["RemoveConfirmText"] + $"[{context.EnterpriseName}]" + CommonLocalizer["DoubtText"] + CommonLocalizer["QuestionMark"])
+                          IsLink="true"
+                          OnConfirm="()=>OnDelSys(context)"
+                          OnClose="@OnClose"/>
+    </RowButtonTemplate>
+
+    <SearchTemplate>
+        <div class="row g-3 form-inline">
+            <div class="col-12 col-sm-12 col-md-12">
+                <BootstrapInput @bind-Value="@Where_Enterprise.EnterpriseName" DisplayText="@(CommonLocalizer["EnterpriseName"] + "：")" ShowLabel="true"></BootstrapInput>
+            </div>
+        </div>
+    </SearchTemplate>
+</EnergyTable>

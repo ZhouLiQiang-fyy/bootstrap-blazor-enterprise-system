@@ -1,0 +1,55 @@
+﻿@using System.ComponentModel.DataAnnotations
+@using SysEntity.MainSys
+@inherits BaseEditorForm
+
+<ValidateForm Model="@Value" DisableAutoSubmitFormByEnter="true" OnValidSubmit="@OnClickSave">
+    <div class="row g-3 form-inline">
+        <div class="col-12 col-sm-6 col-md-6">
+           @*  @oncontextmenu="@(() => LocalizerSetMsg<b_user>(e => e.UserNo))" *@
+            <BootstrapInput @bind-Value="Value.UserNo" DisplayText="@(LocalizerGet<b_user>(e=>e.UserNo)+"：")"  ShowLabel="true" IsDisabled="true"></BootstrapInput>
+        </div>
+        <div class="col-12 col-sm-6 col-md-6">
+            @* @oncontextmenu="@(() => LocalizerSetMsg<b_user>(e => e.Uname))" *@
+            <BootstrapInput @bind-Value="Value.Uname" DisplayText="@(LocalizerGet<b_user>(e=>e.Uname)+"：")"  ShowLabel="true"></BootstrapInput>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-6">
+            @* @oncontextmenu="@(() => LocalizerSetMsg<b_user>(e => e.LoginName))" *@
+            <BootstrapInput @bind-Value="Value.LoginName" DisplayText="@(LocalizerGet<b_user>(e=>e.LoginName)+"：")"  ShowLabel="true"></BootstrapInput>
+        </div> 
+        <div class="col-12 col-sm-6 col-md-6">
+           @*  @oncontextmenu="@(() => LocalizerSetMsg<b_user>(e => e.Pws))" *@
+            <BootstrapPassword Id="password" @bind-Value="Value.Pws" ShowLabel="true" DisplayText="@(LocalizerGet<b_user>(e=>e.Pws)+"：")"  />
+        </div>
+        <div class="col-12 col-sm-6 col-md-6">
+            @*@oncontextmenu="@(()=> LocalizerSetMsg<b_user>(e=>e.DataPower))"*@
+            <EnumListBox EormClients="EormClient_Main" TableName="b_user" ColumnName="DataPower" @bind-Keys="Value.DataPower" ShowLabel="true" DisplayText="@(LocalizerGet<b_user>(e=>e.DataPower)+"：")" ></EnumListBox>  
+        </div>
+        <div class="col-12 col-sm-6 col-md-6">
+            @*@oncontextmenu="@(()=> LocalizerSetMsg<b_user>(e=>e.Gender))"*@
+            <EnumListBox EormClients="EormClient_Main" TableName="b_user" ColumnName="Gender" @bind-Keys="Value.Gender" ShowLabel="true" DisplayText="@(LocalizerGet<b_user>(e=>e.Gender)+"：")" ></EnumListBox> 
+        </div>
+        <div class="col-12 col-sm-6 col-md-6">
+            @* @oncontextmenu="@(() => LocalizerSetMsg<b_user>(e => e.Phone))" *@
+            <BootstrapInput @bind-Value="Value.Phone" DisplayText="@(LocalizerGet<b_user>(e=>e.Phone)+"：")"  ShowLabel="true" ValidateRules="@(new List<IValidator>(){new FormItemValidator(new PhoneAttribute(){ErrorMessage="手机号码不正确"})})"></BootstrapInput>
+        </div>
+        <div class="col-12 col-sm-6 col-md-6">
+            @* @oncontextmenu="@(() => LocalizerSetMsg<b_user>(e => e.EmailAcc))" *@
+            <BootstrapInput @bind-Value="Value.EmailAcc" DisplayText="@(LocalizerGet<b_user>(e=>e.EmailAcc)+"：")"  ShowLabel="true" ValidateRules="@(new List<IValidator>(){new FormItemValidator(new EmailAddressAttribute(){ErrorMessage="邮箱格式不正确"})})"></BootstrapInput>
+        </div>
+        <div class="col-12 col-sm-6 col-md-6">
+           @*  @oncontextmenu="@(() => LocalizerSetMsg<b_user>(e => e.IdCard))" *@
+            <BootstrapInput @bind-Value="Value.IdCard" DisplayText="@(LocalizerGet<b_user>(e=>e.IdCard)+"：")" ShowLabel="true" ValidateRules="@(new List<IValidator>(){new FormItemValidator(new EormIdCardAttribute(DataType.PostalCode){ErrorMessage="身份证格式不正确"})})"></BootstrapInput>
+        </div>
+        <div class="col-12 col-sm-6 col-md-6">
+            @* @oncontextmenu="@(() => LocalizerSetMsg<b_user>(e => e.IsDel))" *@
+            <Checkbox TValue="bool" @bind-Value="@Value.IsDel" DisplayText="@(LocalizerGet<b_user>(e=>e.IsDel)+"：")"  ShowLabel="true" Color="@Color.Dark" />
+            @* @oncontextmenu="@(() => LocalizerSetMsg<b_user>(e => e.IsOneLogin))" *@
+            <Checkbox TValue="bool" @bind-Value="@Value.IsOneLogin" DisplayText="@(LocalizerGet<b_user>(e=>e.IsOneLogin)+"：")"  ShowLabel="true" Color="@Color.Dark" />
+        </div>
+    </div>
+    <div class="form-footer">
+        @* @oncontextmenu="@(() => LocalizerSetMsg<UserEditor>("save", "保存"))" *@
+        <Button ButtonType="ButtonType.Submit" Icon="fa-fw fa-solid fa-floppy-disk" IsAsync="true" Text="@(LocalizerGet<UserEditor>("save", "保存"))" ></Button>
+    </div>
+</ValidateForm>

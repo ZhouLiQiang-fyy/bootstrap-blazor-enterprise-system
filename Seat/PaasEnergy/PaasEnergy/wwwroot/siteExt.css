@@ -1,0 +1,4 @@
+﻿/* 解决Table组件的高级搜索弹窗中的重置按钮被隐藏的问题 */
+.modal-dialog-table .modal-content .modal-body .form-footer button:not(:last-child) {
+    display: inline-block !important;
+}

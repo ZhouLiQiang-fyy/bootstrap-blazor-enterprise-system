@@ -1,0 +1,57 @@
+﻿@page "/"
+@using Microsoft.AspNetCore.Components.Web
+@using PaasEnergy.SysComponents.Common
+@namespace PaasEnergy.Pages
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="~/" />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link href="_content/BootstrapBlazor/css/bootstrap.blazor.bundle.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="_content/BootstrapBlazor/css/motronic.min.css">
+    <link href="_content/BootstrapBlazor.FontAwesome/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="_content/EnergyAssembly/css/site.css">
+    <link rel="stylesheet" href="_content/EnergyAssembly/css/motronic.css">
+    <link href="PaasEnergy.styles.css" rel="stylesheet" />
+    <!-- ECharts官方 -->
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js"></script>
+    @* <link rel="stylesheet" href="./site.css" /> *@
+    <link rel="stylesheet" href="./siteExt.css" />
+    @* <link href="BlazorApp1.styles.css" rel="stylesheet"> *@
+    <component type="typeof(HeadOutlet)" render-mode="ServerPrerendered" />
+
+</head>
+<body>
+    <component type="typeof(App)" render-mode="ServerPrerendered" />
+
+    <component type="typeof(Watermark)" render-mode="ServerPrerendered"></component>
+
+    <div id="blazor-error-ui">
+        <environment include="Staging,Production">
+            An error has occurred. This application may no longer respond until reloaded.
+        </environment>
+        <environment include="Development">
+            An unhandled exception has occurred. See browser dev tools for details.
+        </environment>
+        <a href="" class="reload">Reload</a>
+        <a class="dismiss">🗙</a>
+    </div>
+
+    <script src="_content/BootstrapBlazor/js/bootstrap.blazor.bundle.min.js"></script>
+    <script src="_framework/blazor.server.js"></script>
+@*     <script src="_content/EnergyAssembly/js/boot.js"></script> *@
+    <script src="_content/EnergyAssembly/js/jquery-3.7.1.min.js"></script>
+    <script src="~/js/MyFunc.js"></script>
+    <script type="module" src="_content/Blazor.ECharts/core.js"></script>
+</body>
+</html>
+
+<style>
+    .dropdown-menu {
+        max-height: max-content;
+    }
+</style>

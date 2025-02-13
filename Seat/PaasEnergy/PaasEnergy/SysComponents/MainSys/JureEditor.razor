@@ -1,0 +1,73 @@
+﻿@using PaasEnergy.SysEntity.MainSys
+@inherits BaseEditorForm
+
+<div class="d-flex flex-row">
+    <div class="flex-grow-1">
+        <GroupBox Title="标准权限" class="d-flex align-self-start">
+            <div class="flex-grow-1">
+                <AutoComplete Items="@JurStandardList_" @bind-Value="@SelectItemNorme" />
+            </div>
+            <div style="width:10px"></div>
+            <Button OnClick="@AddNorme">添加</Button>
+        </GroupBox>
+
+        <GroupBox Title="扩展权限" style="margin-top:16px">
+            <div class="d-flex">
+                <div class="mr-8 flex-fill">
+                    <BootstrapInput PlaceHolder="请输入 ..."
+                                    @bind-Value="@Ext_Jure.ID"
+                                    IsAutoFocus="true"
+                                    IsSelectAllTextOnFocus="true"
+                                    ShowLabel="true"
+                                    DisplayText="权限ID/大于100的值" />
+                </div>
+                <div class="ml-8 flex-fill">
+                    <BootstrapInput PlaceHolder="请输入 ..."
+                                    @bind-Value="@Ext_Jure.JurName"
+                                    IsAutoFocus="true"
+                                    IsSelectAllTextOnFocus="true"
+                                    ShowLabel="true"
+                                    DisplayText="权限名" />
+                </div>
+            </div>
+            <div class="d-flex mt-8" style="margin-top:16px">
+                <div class="mr-8 flex-fill">
+                    <BootstrapInput PlaceHolder="请输入 ..."
+                                    @bind-Value="@Ext_Jure.JurEname"
+                                    IsAutoFocus="true"
+                                    IsSelectAllTextOnFocus="true"
+                                    ShowLabel="true"
+                                    DisplayText="标识名" />
+                </div>
+                <div class="ml-8 flex-fill">
+                    <BootstrapInput PlaceHolder="请输入 ..."
+                                    @bind-Value="@Ext_Jure.SNO"
+                                    IsAutoFocus="true"
+                                    IsSelectAllTextOnFocus="true"
+                                    ShowLabel="true"
+                                    DisplayText="序号/大于100的值" />
+                </div>
+            </div>
+            <div class="d-flex mt-8 justify-content-end" style="margin-top:16px">
+                <Button OnClick="@AddExt">添加</Button>
+            </div>
+        </GroupBox>
+    </div>
+    <GroupBox Title="已定义权限" class="flex-grow-1" style="width:50PX;margin-left:15px">
+        <div style="height:32px">
+            <PopConfirmButton class="act-del ml-8" Placement="Placement.Left"
+                              ConfirmIcon="fa-solid fa-triangle-exclamation text-danger"
+                              Color="Color.Danger"
+                              ConfirmButtonColor="Color.Danger"
+                              Text="删除"
+                              Content=@($"确定删除选择项吗？")
+                              IsLink="true"
+                              OnConfirm="()=>OnDel()"
+                              OnClose="@OnClose" />
+        </div>
+        <div class="flex-grow-1">
+            <ListGroup Items="MenuJure" @bind-Value ="MenuJure_Value" GetItemDisplayText="@GetItemDisplayText">
+            </ListGroup>
+        </div>
+    </GroupBox>
+</div>

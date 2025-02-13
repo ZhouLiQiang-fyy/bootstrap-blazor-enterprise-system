@@ -1,0 +1,153 @@
+﻿@page "/LoginForms/LoginAsin"
+@page "/Account/Login"
+@inherits LoginAsinBase
+@layout MainLayout
+
+<PageTitle>@_StateProvider.Themes.LoginForm.PageTitle</PageTitle>
+
+@{
+    Random random = new Random();
+    int randomNumber = random.Next(1, 22);
+
+    //randomNumber = 18;
+    // string vfile = "https://paas-energy.oss-cn-heyuan.aliyuncs.com/3.mp4";
+    // vfile = videoS[randomNumber];
+}
+
+<div class="body-div">
+    @* style="background-image: url(@_StateProvider.Themes.LoginForm.BackgroundImageUrl)" *@
+    <div id="video-container">
+        @switch (randomNumber)
+        {
+            case 1:
+                <video autoplay loop muted disablepictureinpicture src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/1.mp4">
+                    <source src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/1.mp4" type="video/mp4">
+                </video>
+                break;
+            case 2:
+                <video autoplay loop muted disablepictureinpicture src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/2.mp4">
+                    <source src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/2.mp4" type="video/mp4">
+                </video>
+                break;
+            case 3:
+                <video autoplay loop muted disablepictureinpicture src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/3.mp4">
+                    <source src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/3.mp4" type="video/mp4">
+                </video>
+                break;
+            case 4:
+                <video autoplay loop muted disablepictureinpicture src="http://paas-energy.oss-cn-heyuan.aliyuncs.com/4.mp4">
+                    <source src="http://paas-energy.oss-cn-heyuan.aliyuncs.com/4.mp4" type="video/mp4">
+                </video>
+                break;
+            case 5:
+                <video autoplay loop muted disablepictureinpicture src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/5.mp4">
+                    <source src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/5.mp4" type="video/mp4">
+                </video>
+                break;
+            case 6:
+                <video autoplay loop muted disablepictureinpicture src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/6.mp4">
+                    <source src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/6.mp4" type="video/mp4">
+                </video>
+                break;
+            case 7:
+                <video autoplay loop muted disablepictureinpicture src="http://paas-energy.oss-cn-heyuan.aliyuncs.com/7.mp4">
+                    <source src="http://paas-energy.oss-cn-heyuan.aliyuncs.com/7.mp4" type="video/mp4">
+                </video>
+                break;
+            case 8:
+                <video autoplay loop muted disablepictureinpicture src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/8.mp4">
+                    <source src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/8.mp4" type="video/mp4">
+                </video>
+                break;
+       @*      case 9:
+                <video autoplay loop muted disablepictureinpicture src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/9.mp4">
+                    <source src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/9.mp4" type="video/mp4">
+                </video>
+                break; *@
+            case 10:
+                <video autoplay loop muted disablepictureinpicture src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/10.mp4">
+                    <source src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/10.mp4" type="video/mp4">
+                </video>
+                break;
+            case 11:
+                <video autoplay loop muted disablepictureinpicture src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/11.mp4">
+                    <source src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/11.mp4" type="video/mp4">
+                </video>
+                break;
+            case 12:
+                <video autoplay loop muted disablepictureinpicture src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/12.mp4">
+                    <source src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/12.mp4" type="video/mp4">
+                </video>
+                break;
+            case 13:
+                <video autoplay loop muted disablepictureinpicture src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/13.mp4">
+                    <source src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/13.mp4" type="video/mp4">
+                </video>
+                break;
+            case 14:
+                <video autoplay loop muted disablepictureinpicture src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/14.mp4">
+                    <source src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/14.mp4" type="video/mp4">
+                </video>
+                break;
+            case 15:
+                <video autoplay loop muted disablepictureinpicture src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/15.mp4">
+                    <source src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/15.mp4" type="video/mp4">
+                </video>
+                break;
+            case 16:
+                <video autoplay loop muted disablepictureinpicture src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/16.mp4">
+                    <source src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/16.mp4" type="video/mp4">
+                </video>
+                break;
+            case 17:
+                <video autoplay loop muted disablepictureinpicture src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/17.mp4">
+                    <source src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/17.mp4" type="video/mp4">
+                </video>
+                break;
+            case 18:
+                <video autoplay loop muted disablepictureinpicture src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/18.mp4">
+                    <source src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/18.mp4" type="video/mp4">
+                </video>
+                break;
+            case 19:
+                <video autoplay loop muted disablepictureinpicture src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/19.mp4">
+                    <source src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/19.mp4" type="video/mp4">
+                </video>
+                break;
+            case 20:
+                <video autoplay loop muted disablepictureinpicture src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/20.mp4">
+                    <source src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/20.mp4" type="video/mp4">
+                </video>
+                break;
+            case 21:
+                <video autoplay loop muted disablepictureinpicture src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/21.mp4">
+                    <source src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/21.mp4" type="video/mp4">
+                </video>
+                break;
+            default:
+                <video autoplay loop muted disablepictureinpicture src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/2.mp4">
+                    <source src="https://paas-energy.oss-cn-heyuan.aliyuncs.com/2.mp4" type="video/mp4">
+                </video>
+                break;
+        }
+    </div>
+    <div id="login-container">
+        <div id="login-title" style="opacity:1">座椅系统 </div>
+        <div id="login-subtitle" style="opacity:1">Seat system</div>
+        <ValidateForm Model="@Model" DisableAutoSubmitFormByEnter="true"
+                      OnValidSubmit="@OnClickLogin">
+            <BootstrapInput Id="username" @bind-Value="Model.UserName" ShowLabel="false" PlaceHolder="@Localizer["AccountText"]" style="height:56px;opacity:1;" />
+            <BootstrapPassword Id="password" @bind-Value="Model.Password" ShowLabel="false" PlaceHolder="@Localizer["PasswordText"]" style="margin-top:15px;height:56px;opacity:1" />
+            @*    <div style="margin-top:15px">
+                        <Checkbox @bind-Value="@Model.RememberMe" ShowLabel="false" ShowAfterLabel="true" DisplayText="记住登录状态" />
+                    </div> *@
+            <Button Text="@Localizer["LoginBtn"]" Color="Color.Primary" ButtonType="ButtonType.Submit" IsAsync="true"
+                    style="margin-top:15px;height:45px;width:350px"></Button>
+            <hr />
+            @*     <Button Text="忘记密码" Color="Color.Danger"></Button>
+                    <Button Text="用户注册" Color="Color.Info"></Button> *@
+        </ValidateForm>
+
+        <div id="footer" style="opacity:1">© 2007-2025 湖南湖大艾盛汽车技术开发有限公司</div>
+    </div>
+</div>

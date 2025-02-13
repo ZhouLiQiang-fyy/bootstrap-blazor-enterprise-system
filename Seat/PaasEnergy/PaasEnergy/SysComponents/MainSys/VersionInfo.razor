@@ -1,0 +1,272 @@
+﻿@using static PaasEnergy.SysPages.MainSys.VersionLog
+
+<div style="display:flex;flex;width:100%;">
+    <h6 style="@(IsEdit?"color:rgb(114,57,233)":"color:rgb(80,204,136)")">@Title</h6>
+    @if (IsEdit)
+    {
+        <h6 style="margin-left:8px">
+            <Tooltip Placement="Placement.Top" Title="定版发布">
+                <i class="cell-icon fas fa-arrow-up-right-dots" style="color:dimgrey;margin-top:-4px" @onclick="@OnVerMake"></i>
+            </Tooltip>
+        </h6>
+    }
+</div>
+@foreach (var item in Verinfo_Ext)
+{
+    <div style="display:flex;flex;width:100%;">
+        <h6>@(item.SNO + "、")</h6>
+
+        @if (item.IsEdit)
+        {
+            <Textarea PlaceHolder="请输入 ...如果为空点保存则不更新只退出编辑模式" rows="4" @bind-Value="@item.Description" IsAutoScroll="true" />
+        }
+        else
+        {
+            if (IsEdit)
+            {
+                <h6>
+                    <Tooltip Placement="Placement.Top" Title="编辑内容">
+                        <i class="cell-icon fas fa-kit-medical" style="color:dimgrey;margin-top:-4px" @onclick="@(()=>OnEdit(item))"></i>
+                    </Tooltip>
+                </h6>
+                <h6 style="margin-left:8px">
+                    <Tooltip Placement="Placement.Top" Title="删除">
+                        <i class="cell-icon fas fa-ban" style="color:dimgrey;margin-top:-4px" @onclick="@(()=>OnDel(item))"></i>
+                    </Tooltip>
+                </h6>
+            }
+
+            <h6 style="margin-left:8px">@item.CreateDate.ToString("yyyy-MM-dd")</h6>
+            <h6 style="margin-left:8px">@item.Description</h6>
+        }
+    </div>
+    @if (item.IsEdit)
+    {
+        <div style="display:flex;flex-direction: row-reverse;margin-top:8px">
+            <Button Color="Color.Secondary" Icon="fa-solid fa-plus" OnClick="@(()=>OnSaveEdit(item))">保存</Button>
+        </div>
+    }
+}
+
+@if (IsEdit)
+{
+    <div style="display:flex;width:100%;lign-items:center;">
+        @if (null == Verinfo_Ext || Verinfo_Ext.Count == 0)
+        {
+            <h5>1、</h5>
+        }
+        else
+        {
+            <h5>@(Convert.ToString(Verinfo_Ext.Max(i => i.SNO) + 1) + "、")</h5>
+        }
+        @if (NewEdit)
+        {
+            <Textarea PlaceHolder="请输入 ...如果为空点保存则不更新只退出编辑模式" rows="4" @bind-Value="@ChatText" IsAutoScroll="true" />
+        }
+        else
+        {
+            <h5>
+                <Tooltip Placement="Placement.Top" Title="编辑内容">
+                    <i class="cell-icon fas fa-kit-medical" style="color:dimgrey" @onclick="@OnNewEdit"></i>
+                </Tooltip>
+            </h5>
+        }
+    </div>
+    @if (NewEdit)
+    {
+        <div style="display:flex;flex-direction: row-reverse;margin-top:8px">
+            <Button Color="Color.Secondary" Icon="fa-solid fa-plus" OnClick="@OnAddNew">保存</Button>
+        </div>
+    }
+}
+
+@code {
+    [Parameter]
+    public List<Entity_b_verinfo_ext> Verinfo_Ext { get; set; }
+
+    [Parameter]
+    public Entity_b_verinfo Verinfo { get; set; }
+
+    [Parameter]
+    public bool IsEdit { get; set; }
+
+    [Parameter]
+    public string Title { get; set; }
+
+    [Parameter]
+    public MessageBox _MsgBox { get; set; }
+
+    [Parameter]
+    public EormClient EormClient_Main { get; set; }
+
+    [Parameter]
+    public EormClient EormClient_Current { get; set; }
+
+    [Parameter]
+    public long _ID_Sys { get; set; }
+
+    protected bool NewEdit = false;
+    protected string ChatText = "";
+
+    protected void OnNewEdit()
+    {
+        NewEdit = true;
+    }
+
+    protected void OnAddNew()
+    {
+        if (string.IsNullOrWhiteSpace(ChatText))
+        {
+            NewEdit = false;
+            return;
+        }
+
+        try
+        {
+            Entity_b_verinfo_ext verinfo_Ext = new Entity_b_verinfo_ext();
+            verinfo_Ext.ID = EormFun.GetGenerateId();
+            verinfo_Ext.ID_VerInfo = Verinfo.ID;
+            int sno = 1;
+            if (null != Verinfo_Ext && Verinfo_Ext.Count > 0)
+            {
+                sno = Verinfo_Ext.Max(i => i.SNO);
+                sno += 1;
+            }
+
+            verinfo_Ext.SNO = sno;
+            verinfo_Ext.CreateDate = DateTime.Now;
+            verinfo_Ext.Description = ChatText;
+
+            EormClient_Main.Insertable(verinfo_Ext);
+            Verinfo_Ext.Add(verinfo_Ext);
+            ChatText = "";
+            NewEdit = false;
+        }
+        catch (Exception ex)
+        {
+            _MsgBox.Show(ex.Message, AlertTypes.Error);
+        }
+    }
+
+    protected void OnEdit(Entity_b_verinfo_ext items)
+    {
+        items.IsEdit = true;
+    }
+
+    protected void OnSaveEdit(Entity_b_verinfo_ext items)
+    {
+        if (string.IsNullOrWhiteSpace(items.Description))
+        {
+            items.IsEdit = false;
+            return;
+        }
+
+        try
+        {
+            EormClient_Main.ExecuteSql("Update `b_verinfo_ext` Set `Description`=@Description,`CreateDate`=NOW() Where `ID`=" + items.ID, new EormSqlParameter("Description", items.Description));
+            items.IsEdit = false;
+        }
+        catch (Exception ex)
+        {
+            _MsgBox.Show(ex.Message, AlertTypes.Error);
+        }
+    }
+
+    protected async void OnDel(Entity_b_verinfo_ext items)
+    {
+        var resmsg = await _MsgBox.ShowDialog($"是否删除第{items.SNO}项？");
+        if (resmsg != DialogResult.Yes)
+        {
+            return;
+        }
+        long tsno = 0;
+        try
+        {
+            tsno = EormClient_Main.Transaction_Make();
+
+            EormClient_Main.ExecuteSql(tsno,$"Update `b_verinfo_ext` Set `SNO`=`SNO`-1 Where `ID_VerInfo`={items.ID_VerInfo} and `SNO`>{items.SNO}");
+            EormClient_Main.ExecuteSql(tsno,"Delete From `b_verinfo_ext` Where `ID`=" + items.ID);
+
+            EormClient_Main.Transaction_CommitClose(tsno);
+
+            var l = Verinfo_Ext.Where(t => t.SNO > items.SNO).ToList();
+            if (null != l && l.Count > 0)
+            {
+                foreach (var item in l)
+                {
+                    item.SNO -= 1;
+                }
+            }
+
+            Verinfo_Ext.Remove(items);
+
+            await InvokeAsync(StateHasChanged);
+        }
+        catch (Exception ex)
+        {
+            EormClient_Main.Transaction_RollbackClose(tsno);
+            _MsgBox.Show(ex.Message, AlertTypes.Error);
+        }
+    }
+
+    /// <summary>
+    /// 定版成功事件
+    /// </summary>
+    [Parameter]
+    public EventCallback OnVerMakeOK { get; set; }
+
+    protected async void OnVerMake()
+    {
+        if (null == Verinfo_Ext || Verinfo_Ext.Count == 0)
+        {
+            _MsgBox.Show("无日志可以定版本！");
+            return;
+        }
+        var resmsg = await _MsgBox.ShowDialog("是否定版？");
+        if (resmsg == DialogResult.No)
+        {
+            return;
+        }
+        long tsno = 0;
+        long tsno_Main = 0;
+        try
+        {
+            tsno = EormClient_Current.Transaction_Make();
+            tsno_Main = EormClient_Main.Transaction_Make();
+
+            //生成版本号 0.000000.000
+            string VerStr = $"1.{DateTime.Now.ToString("yyMMdd")}";
+
+            var VerRead = EormClient_Current.ExecuteReader(tsno,"Select ValStr from `s_sys_config` Where ID=2");
+            var v = VerRead.ReadData<string>("ValStr");
+            int FixSno = Convert.ToInt32(v);
+
+            if (FixSno >= 999)
+            {
+                FixSno = 1;
+            }
+
+            EormClient_Current.ExecuteSql(tsno, $"Update `s_sys_config` set ValStr='{FixSno + 1}' Where ID=2");
+
+            VerStr += "." + FixSno.ToString("000");
+
+            EormClient_Main.ExecuteSql(tsno_Main, $"Update `b_verinfo` set `VerSno`='{VerStr}',`MakeVerDate`=NOW() Where ID={Verinfo.ID}");
+
+            Entity_b_verinfo verinfo = new Entity_b_verinfo();
+            verinfo.ID = EormFun.GetGenerateId();
+            verinfo.CreateDate = DateTime.Now;
+
+            EormClient_Main.Insertable(verinfo, null, tsno_Main);
+
+            EormClient_Current.Transaction_CommitClose(tsno);
+            EormClient_Main.Transaction_CommitClose(tsno_Main);
+           await OnVerMakeOK.InvokeAsync();
+        }
+        catch (Exception ex)
+        {
+            EormClient_Current.Transaction_RollbackClose(tsno);
+            EormClient_Main.Transaction_RollbackClose(tsno_Main);
+            _MsgBox.Show(ex.Message, AlertTypes.Error);
+        }
+    }
+}

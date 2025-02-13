@@ -1,0 +1,94 @@
+﻿@page "/SysPage/MainSys/SysRoleMg"
+@inherits SysRoleMgBase
+
+<div class="d-flex main_height">
+    <div style="width:40%;height:100%">
+        <EnergyTable TItem="SysEntity.MainSys.b_role" Items="@Data_role" ShowSearch="false" ShowColumnList="false" ShowExtendButtons="true" ExtendButtonColumnWidth="150">
+            <TableToolbarTemplate>
+                @* @oncontextmenu="@(() => LocalizerSetMsg<SysRoleMgBase>("OnAddRole", "添加角色"))" *@
+                <Button Color="Color.Secondary" Icon="fa-solid fa-plus" OnClick="@OnAddRole" >@(LocalizerGet<SysRoleMgBase>("OnAddRole", "添加角色"))</Button>
+            </TableToolbarTemplate>
+
+            <TableColumns>
+                <TableColumn @bind-Field="@context.IsOk" Width="80" Align="Alignment.Center" Filterable="@_StateProvider.IsLanEdit">
+                    <Template Context="v">
+                        <Checkbox TValue="bool" Color="Color.Dark" @bind-Value="@v.Row.IsOk" IsDisabled="@v.Row.IsSuper"
+                                  StateChanged="@(()=>OnStateChanged(v.Row))" />
+                    </Template>
+                    <FilterTemplate>
+                        <MsgInputLan TItem="SysEntity.MainSys.b_role" Field="e=>e.IsOk"></MsgInputLan>
+                    </FilterTemplate>
+                </TableColumn>
+                <TableColumn @bind-Field="@context.Rname" Filterable="@_StateProvider.IsLanEdit">
+                    <FilterTemplate>
+                        <MsgInputLan TItem="SysEntity.MainSys.b_role" Field="e=>e.Rname"></MsgInputLan>
+                    </FilterTemplate>
+                </TableColumn>
+            </TableColumns>
+
+            <RowButtonTemplate>
+                <span class="act-gray" @onclick="()=>OnEditRole(context)">编辑</span>
+                <PopConfirmButton class="act-del ml-8" Placement="Placement.Left"
+                                  ConfirmIcon="fa-solid fa-triangle-exclamation text-danger"
+                                  Color="Color.Danger"
+                                  ConfirmButtonColor="Color.Danger"
+                                  Text="删除"
+                                  Content=@($"确定删除[{context.Rname}]吗？")
+                                  IsLink="true"
+                                  OnConfirm="()=>OnDelRole(context)"
+                                  OnClose="@OnClose" />
+                <span class="act-gray ml-8" @onclick="()=>OnRoleSelect(context)">选择</span>
+            </RowButtonTemplate>
+
+        </EnergyTable>
+    </div>
+    <div class="px-2" style="width:60%;height:100%">
+        <div style="width:100%;height:100%;background-color:gray">
+            <EnergyTable @ref="TableObj" TItem="SysEntity.MainSys.Role_Menu_Jur" OnQueryAsync="@OnQueryAsync" ShowSearch="false" ShowColumnList="false"
+                         IsTree="true" OnTreeExpand="@OnTreeExpand" TreeNodeConverter="@TreeNodeConverter" ModelEqualityComparer="@ModelEqualityComparer"
+             >
+                <TableToolbarTemplate>
+                    <div style="width:100%;height:35px;background-color:#ececea;padding:0px 10px;display:flex;align-items:center;color:#965454">
+                        @SelectItemTitle
+                    </div>
+                </TableToolbarTemplate>
+                <TableColumns>
+                    <TableColumn @bind-Field="@context.Names" Width="300" Filterable="@_StateProvider.IsLanEdit">
+                        <Template Context="v">
+                            <i class="cell-icon @v.Row.IconName ml-4"></i>
+                            <span class="ml-8">@v.Value</span>
+                        </Template>
+
+                        <FilterTemplate>
+                            <MsgInputLan TItem="SysEntity.MainSys.Role_Menu_Jur" Field="e=>e.Names"></MsgInputLan>
+                        </FilterTemplate>
+                    </TableColumn>
+
+                    <TableColumn @bind-Field="@context.IsShow" Width="50" Align="Alignment.Center" Filterable="@_StateProvider.IsLanEdit">
+                        <Template Context="v">
+                            <Checkbox TValue="bool" Color="Color.Dark" @bind-Value="@v.Row.IsShow"
+                            StateChanged="@(()=>OnStateChanged_MenuJur(v.Row))"/>
+                        </Template>
+
+                        <FilterTemplate>
+                            <MsgInputLan TItem="SysEntity.MainSys.Role_Menu_Jur" Field="e=>e.IsShow"></MsgInputLan>
+                        </FilterTemplate>
+                    </TableColumn>
+
+                    <TableColumn @bind-Field="@context.BulidList" Filterable="@_StateProvider.IsLanEdit">
+                        <Template Context="v">
+                            @foreach (var item in v.Value)
+                            {
+                                <Checkbox class="ml-8" TValue="bool" Color="Color.Dark" @bind-Value="@item.IsJur" ShowAfterLabel="true" DisplayText="@item.JurName"
+                                          StateChanged="@(()=>OnStateChanged_SaveJur(v.Row))" />
+                            }
+                        </Template>
+                        <FilterTemplate>
+                            <MsgInputLan TItem="SysEntity.MainSys.Role_Menu_Jur" Field="e=>e.BulidList"></MsgInputLan>
+                        </FilterTemplate>
+                    </TableColumn>
+                </TableColumns>
+            </EnergyTable>
+        </div>
+    </div>
+</div>

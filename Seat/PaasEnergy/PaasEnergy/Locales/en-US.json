@@ -1,0 +1,123 @@
+{
+  // 公共的本地化内容
+  "PaasEnergy.Pages.Index": {
+    "SearchItemBth": "Search Item",
+    "AddItemBtn": "Add Item",
+    "EditItemBtn": "Edit Item",
+    "RemoveItemBtn": "Remove Item",
+    "RemoveConfirmText": "Are you sure to DELETE ",
+    "DoubtText": "",
+    "QuestionMark": "?",
+    "TenThousandText": " ten thousand ",
+    "ConfigurationBtn": "Configure",
+    "UnlimitedText": "Unlimited",
+    "BelowText": "below",
+    "AboveText": "above",
+    "AllText": "All",
+    "EnterpriseName": "Enterprise Name",
+    "PictureText": "Picture",
+    "PleaseSelectText": "Please select...",
+    "SerialNumberText": "No.",
+    "PiecesPluralText": " pieces",
+    "TemplateText": " template",
+    "ImportText": "Import",
+    "HighlightDifferentParametersText": "Highlight different parameters",
+    "HideTheSameParameterText": "Hide the same parameter",
+    "HideNoContentText": "Hide no content",
+    "NoPicturesText": "No pictures",
+    "ConfirmBtn": "Confirm",
+    "WaitImportText": "Importing, please wait for the import to complete...",
+    "ImagePreviewText": "Image Preview",
+    "UnitText": "Unit",
+    "SaveBtn": "Save",
+    "NoDataText": "No data!",
+    "WaitDownloadText": "Downloading, please wait for the download to complete..."
+  },
+  "PaasEnergy.SysComponents.Common.CultureChooser": {
+    "Label": "Language："
+  },
+  "PaasEnergy.Shared.MainLayout": {
+    "PersonalCenter": "Personal Center",
+    "Settings": "Settings",
+    "Notify": "Notice",
+    "Logout": "Logout",
+    "LoginPageLost": "Sorry, Login page is missing or does not exist."
+  },
+  "PaasEnergy.SysPages.MainSys.SysAppMg": {
+    "AddItemTitle": "Add System",
+    "EditItemTitle": "Edit System",
+    "NoDelText": "Can not delete the system!",
+    "RemoveSecConfirmText1": "Please be cautious, Are you sure to DELETE ",
+    "RemoveSecConfirmText2": "All data under this system, including roles, users, menus, etc., will be deleted.",
+    "RemoveErrorText": "The system has been used and cannot be deleted!"
+  },
+  "PaasEnergy.SysPages.MainSys.SysEntMg": {
+    "AllocateEnterprises": "Allocate Enterprises",
+    "AddItemTitle": "Add Enterprises",
+    "EditItemTitle": "Edit Enterprises",
+    "NoDelText": "Can not delete the enterprises!",
+    "RemoveSecConfirmText1": "Please be cautious, Are you sure to DELETE ",
+    "RemoveErrorText": "The Enterprises has been used and cannot be deleted!",
+    "NumberOfPartsText": "Number(piece)",
+    "ActualWeightPerPieceText": "Weight Per Piece(kg)",
+    "IsStandardText": "Is Standard",
+    "SpecificationText": "Specification",
+    "ThreadLengthText": "Thread Length(mm)",
+    "FlatPadDiameterText": "Flat Pad Diameter(mm)",
+    "FlatPadThicknessText": "Flat Pad Thickness(mm)",
+    "StrengthGradeText": "Strength Grade(mm)",
+    "SurfaceTreatmentText": "Surface Treatment(mm)"
+  },
+  "EnergyAssembly.BaseLayoutComponent": {
+    "Text1": "Permission is not a valid enumeration object"
+  },
+  "EnergyAssembly.BaseEditorForm": {
+    "Text1": "Now login user"
+  },
+  "EnergyAssembly.LoginCore": {
+    "AccountInvalid": "Account cannot be empty!",
+    "PasswordInvalid": "Password cannot be empty!",
+    "AccountText": "Please enter your account here.",
+    "PasswordText": "Please enter your password here.",
+    "LoginBtn": "Login"
+  },
+  "EnergyAssembly.LoginGO": {
+    "ErrorText1": "Password cannot be empty!",
+    "ErrorText2": "Username or phone number cannot be empty!",
+    "ErrorText3": "Login username or password incorrect!",
+    "ErrorText4": "User not assigned system!",
+    "ErrorText5": "User not assigned enterprise!",
+    "ErrorText6": "The user has logged in on another device. If they have just logged out, please wait for ",
+    "ErrorText7": "seconds before logging in again!"
+  },
+  "EnergyAssembly.Components.AuthorizedRouter": {
+    "ErrorText1": "Login page is missing or does not exist"
+  },
+  "EnergyAssembly.Components.EnergyTable": {
+    "Text1": "No Data"
+  },
+  "EnergyAssembly.Components.IconList": {
+    "Text1": "Choose Icon",
+    "Text2": "Choose"
+  },
+  "EnergyAssembly.Components.IconSelect": {
+    "ChooseIcon": "Choose Icon"
+  },
+  "EnergyAssembly.Components.NotFoundLayout": {
+    "Text1": "Request resource not found",
+    "Text2": "The resource does not exist or does not have access permission, click here",
+    "Text3": "Return to homepage"
+  },
+  "EnergyAssembly.Components.TreeSelect": {
+    "Text1": "Please Choose",
+    "Text2": "Confirm"
+  },
+  "EnergyAssembly.Components.TreeSelectParent": {
+    "ErrorText1": "The tree data instance does not identify the main text of the tree data"
+  },
+  "EnergyAssembly.Components.Icons.FAIconList": {
+    "图标分类": "Icon classification",
+    "返回顶部": "RETURN TO TOP",
+    "返回底部": "RETURN TO BOTTOM"
+  }
+}

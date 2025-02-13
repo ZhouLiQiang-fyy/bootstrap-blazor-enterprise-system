@@ -1,0 +1,105 @@
+﻿@using SysEntity.MainSys
+@page "/SysPage/MainSys/SysMenuEdit"
+@inherits SysMenuEditBase
+
+<EnergyTable @ref="TableObj" TItem="b_menu" OnQueryAsync="@OnQueryAsync" ShowSearch="false" ShowColumnList="false"
+             IsTree="true" OnTreeExpand="@OnTreeExpand" TreeNodeConverter="@TreeNodeConverter" ModelEqualityComparer="@ModelEqualityComparer"
+             ShowExtendButtons="true" ExtendButtonColumnWidth="200">
+    <TableToolbarTemplate>
+      @*   @oncontextmenu="@(() => LocalizerSetMsg<SysMenuEditBase>("OnAddMenu", "添加菜单"))" *@
+        <Button Color="Color.Secondary" Icon="fa-solid fa-plus" OnClick="@OnAddMenu" >@(LocalizerGet<SysMenuEditBase>("OnAddMenu", "添加菜单"))</Button>
+    </TableToolbarTemplate>
+    <TableColumns>
+        <TableColumn @bind-Field="@context.Names" Width="200" Filterable="@_StateProvider.IsLanEdit">
+            <FilterTemplate>
+                <MsgInputLan TItem="b_menu" Field="e=>e.Names"></MsgInputLan>
+            </FilterTemplate>
+        </TableColumn>
+
+        <TableColumn @bind-Field="@context.IconName" Width="80" Align="Alignment.Center" Filterable="@_StateProvider.IsLanEdit">
+            <Template Context="v">
+                <i class="cell-icon @v.Value"></i>
+            </Template>
+            <FilterTemplate>
+                <MsgInputLan TItem="b_menu" Field="e=>e.IconName"></MsgInputLan>
+            </FilterTemplate>
+        </TableColumn>
+
+        <TableColumn @bind-Field="@context.IsOk" Width="80" Align="Alignment.Center" Filterable="@_StateProvider.IsLanEdit">
+            <Template Context="v">
+                @if (v.Value)
+                {
+                    <Checkbox TValue="string" Color="Color.Dark" State="CheckboxState.Checked" />
+                }
+                else
+                {
+                    <Checkbox TValue="string" Color="Color.Dark" State="CheckboxState.UnChecked" />
+                }
+            </Template>
+
+            <FilterTemplate>
+                <MsgInputLan TItem="b_menu" Field="e=>e.IsOk"></MsgInputLan>
+            </FilterTemplate>
+        </TableColumn>
+
+        <TableColumn @bind-Field="@context.IsSinglePage" Width="80" Align="Alignment.Center" Filterable="@_StateProvider.IsLanEdit">
+            <Template Context="v">
+                @if (v.Value)
+                {
+                    <Checkbox TValue="string" IsDisabled="true" Color="Color.Dark" State="CheckboxState.Checked" />
+                }
+                else
+                {
+                    <Checkbox TValue="string" IsDisabled="true" Color="Color.Dark" State="CheckboxState.UnChecked" />
+                }
+            </Template>
+
+            <FilterTemplate>
+                <MsgInputLan TItem="b_menu" Field="e=>e.IsSinglePage"></MsgInputLan>
+            </FilterTemplate>
+        </TableColumn>
+
+        <TableColumn @bind-Field="@context.Url" Width="250" Filterable="@_StateProvider.IsLanEdit">
+            <FilterTemplate>
+                <MsgInputLan TItem="b_menu" Field="e=>e.Url"></MsgInputLan>
+            </FilterTemplate>
+        </TableColumn>
+
+        <TableColumn @bind-Field="@context.SNO" Width="80" Align="Alignment.Center" Filterable="@_StateProvider.IsLanEdit">
+            <FilterTemplate>
+                <MsgInputLan TItem="b_menu" Field="e=>e.SNO"></MsgInputLan>
+            </FilterTemplate>
+        </TableColumn>
+
+        <TableColumn @bind-Field="@context.ExpNote" Width="150" Filterable="@_StateProvider.IsLanEdit">
+            <FilterTemplate>
+                <MsgInputLan TItem="b_menu" Field="e=>e.ExpNote"></MsgInputLan>
+            </FilterTemplate>
+        </TableColumn>
+
+        <TableColumn @bind-Field="@context.JurDef" Filterable="@_StateProvider.IsLanEdit">
+            <Template Context="v">
+                @foreach (var item in EormFun.FromJSON<List<Eormjure_num>>(v.Value))
+                {
+                    <span class="act-gray ml-8">@item.JurName</span>
+                }
+            </Template>
+            <FilterTemplate>
+                <MsgInputLan TItem="b_menu" Field="e=>e.JurDef"></MsgInputLan>
+            </FilterTemplate>
+        </TableColumn>
+    </TableColumns>
+    <RowButtonTemplate>
+        <span class="act-gray" @onclick="()=>OnEditMenu(context)">编辑</span>
+        <PopConfirmButton class="act-del ml-8" Placement="Placement.Left"
+                          ConfirmIcon="fa-solid fa-triangle-exclamation text-danger"
+                          Color="Color.Danger"
+                          ConfirmButtonColor="Color.Danger"
+                          Text="删除"
+                          Content=@($"确定删除[{context.Names}]吗？")
+                          IsLink="true"
+                          OnConfirm="()=>OnDelMenu(context)"
+                          OnClose="@OnClose" />
+        <span class="act-gray ml-8" @onclick="()=>OnEditJure(context)">定义权限</span>
+    </RowButtonTemplate>
+</EnergyTable>

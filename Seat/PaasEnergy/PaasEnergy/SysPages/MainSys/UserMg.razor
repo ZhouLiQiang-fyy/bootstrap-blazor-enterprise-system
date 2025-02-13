@@ -1,0 +1,112 @@
+﻿@using SysEntity.MainSys
+@page "/SysPage/MainSys/UserMg"
+@inherits UserMgBase
+
+@* <EnumListBox EormClients="@EormClient_Main" TableName="b_user" ColumnName="DataPower"></EnumListBox> *@
+
+<EnergyTable TItem="SysEntity.MainSys.b_user" IsPagination="true"
+             ShowExtendButtons="true" ExtendButtonColumnWidth="350" OnQueryAsync="@OnQueryAsync"
+             ShowSearchText="false" ShowSearchButton="false" ShowResetButton="false" SearchDialogSize="Size.Medium">
+    <TableToolbarTemplate>
+        <Button Color="Color.Secondary" Icon="fa-solid fa-plus" OnClick="@OnAddUser">添加用户</Button>
+    </TableToolbarTemplate>
+
+    <TableColumns>
+        <TableColumn @bind-Field="@context.UserNo" Width="120" Filterable="@_StateProvider.IsLanEdit">
+            <FilterTemplate>
+                <MsgInputLan TItem="b_user" Field="e=>e.UserNo"></MsgInputLan>
+            </FilterTemplate>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.Uname" Filterable="@_StateProvider.IsLanEdit">
+            <FilterTemplate>
+                <MsgInputLan TItem="b_user" Field="e=>e.Uname"></MsgInputLan>
+            </FilterTemplate>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.LoginName" Width="100" Filterable="@_StateProvider.IsLanEdit">
+            <FilterTemplate>
+                <MsgInputLan TItem="b_user" Field="e=>e.LoginName"></MsgInputLan>
+            </FilterTemplate>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.DataPowerName" Width="80" Filterable="@_StateProvider.IsLanEdit">
+            <FilterTemplate>
+                <MsgInputLan TItem="b_user" Field="e=>e.DataPowerName"></MsgInputLan>
+            </FilterTemplate>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.IsDel" Width="80" Filterable="@_StateProvider.IsLanEdit">
+            <FilterTemplate>
+                <MsgInputLan TItem="b_user" Field="e=>e.IsDel"></MsgInputLan>
+            </FilterTemplate>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.IsOneLogin" Width="80" Filterable="@_StateProvider.IsLanEdit">
+            <FilterTemplate>
+                <MsgInputLan TItem="b_user" Field="e=>e.IsOneLogin"></MsgInputLan>
+            </FilterTemplate>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.GenderName" Width="80" Filterable="@_StateProvider.IsLanEdit">
+            <FilterTemplate>
+                <MsgInputLan TItem="b_user" Field="e=>e.GenderName"></MsgInputLan>
+            </FilterTemplate>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.Phone" Width="120" Filterable="@_StateProvider.IsLanEdit">
+            <FilterTemplate>
+                <MsgInputLan TItem="b_user" Field="e=>e.Phone"></MsgInputLan>
+            </FilterTemplate>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.EmailAcc" Width="120" Filterable="@_StateProvider.IsLanEdit">
+            <FilterTemplate>
+                <MsgInputLan TItem="b_user" Field="e=>e.EmailAcc"></MsgInputLan>
+            </FilterTemplate>
+        </TableColumn>
+        <TableColumn @bind-Field="@context.IdCard" Width="80" Filterable="@_StateProvider.IsLanEdit">
+            <FilterTemplate>
+                <MsgInputLan TItem="b_user" Field="e=>e.IdCard"></MsgInputLan>
+            </FilterTemplate>
+        </TableColumn>
+    </TableColumns>
+
+    <RowButtonTemplate>
+        <span class="act-gray" @onclick="()=>OnEditUser(context)">修改</span>
+
+        @if (_StateProvider._LoginInfo.IsProgrammer || _StateProvider._LoginInfo.RoleDataIs)
+        {
+            <PopConfirmButton class="act-del ml-8" Placement="Placement.Left"
+                              ConfirmIcon="fa-solid fa-triangle-exclamation text-danger"
+                              Color="Color.Danger"
+                              ConfirmButtonColor="Color.Danger"
+                              Text="删除"
+                              Content=@($"确定删除[{context.UserNo}]吗？")
+                              IsLink="true"
+                              OnConfirm="()=>OnDelUser(context)"
+                              OnClose="@OnClose" />
+        }
+
+        <span class="act-gray ml-8" @onclick="()=>OnChgPws(context)">重置密码</span>
+
+        @if (_StateProvider._LoginInfo.IsProgrammer || _StateProvider._LoginInfo.RoleDataIs)
+        {
+            <span class="act-gray ml-8" @onclick="()=>User_EntSet(context)">分配企业</span>
+            <span class="act-gray ml-8" @onclick="()=>User_SysSet(context)">分配系统</span>
+        }
+
+        <span class="act-gray ml-8" @onclick="()=>User_RoleSet(context)">角色分配</span>
+       @*  <span class="act-gray ml-8" @onclick="()=>User_RoleDataSet(context)">数据角色分配</span> *@
+    </RowButtonTemplate>
+
+    <SearchTemplate Context="model">
+        <div class="row g-3 form-inline">
+            <div class="col-12 col-sm-6 col-md-6">
+                @* @oncontextmenu="@(() => LocalizerSetMsg<b_user>(e => e.Uname))" *@
+                <BootstrapInput @bind-Value="@_b_user_Where.Uname" DisplayText="@(LocalizerGet<b_user>(e=>e.Uname)+"：")"ShowLabel="true"></BootstrapInput>
+            </div>
+            <div class="col-12 col-sm-6 col-md-6">
+                @* @oncontextmenu="@(() => LocalizerSetMsg<b_user>(e => e.LoginName))" *@
+                <BootstrapInput @bind-Value="@_b_user_Where.LoginName" DisplayText="@(LocalizerGet<b_user>(e=>e.LoginName)+"：")"  ShowLabel="true"></BootstrapInput>
+            </div>
+            <div class="col-12 col-sm-6 col-md-6">
+                @* @oncontextmenu="@(() => LocalizerSetMsg<b_user>("SelIsDel", "只查询删除的账号"))" *@
+                <Checkbox TValue="bool?" @bind-Value="@_b_user_Where.IsDel" DisplayText="@(LocalizerGet<b_user>("SelIsDel", "只查询删除的账号："))"  ShowLabel="true" Color="@Color.Dark" />
+            </div>
+        </div>
+    </SearchTemplate>
+
+</EnergyTable>
